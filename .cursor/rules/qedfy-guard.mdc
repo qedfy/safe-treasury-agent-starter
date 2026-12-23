@@ -1,0 +1,11 @@
+---
+description: Every USDC payout in this project goes through the QEDFY pre-sign guard
+alwaysApply: true
+---
+
+- Send USDC only through `guardedWalletClient` from `src/guarded-wallet.mjs` (it wraps the provider with `createQedfyTransport` from `@qedfy/guard`). When you add a new payment path (viem `writeContract` / `sendTransaction`, a Safe transaction, an agent tool that pays), route it through that client. Do not call the signer directly or use `eth_sendRawTransaction`.
+- Amounts are integer atoms, unit `USDC_micro` (1 USDC = 1,000,000). No floats.
+- Each check costs 0.25 USDC (x402 on Base), paid by a separate fee-payer wallet whose key is read from `QEDFY_FEE_PAYER_KEY_FILE`. Keep `QEDFY_MAX_PAID_CALLS` (default 4). Never put keys in code or committed files.
+- On BLOCK do not execute and do not split the payout to get around it; report `maxSafePayoutAtoms`.
+- Use the free steps first: `npm run plan`, the shape and loop checks in `src/swarm-budget.mjs`.
+- Install the packages with `npx jsr add @qedfy/guard @qedfy/verify` or `npm install github:qedfy/qedfy-guard github:qedfy/qedfy-verify`. They are not on npmjs.com yet.
