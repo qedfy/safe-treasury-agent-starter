@@ -1,0 +1,36 @@
+# safe-treasury-agent-starter
+
+A starter for an AI agent that pays out USDC on Base. Every payout gets a signed **ALLOW** before it is signed; on **BLOCK** it never reaches the signer.
+
+| File | What it does | Cost |
+|---|---|---|
+| `src/guarded-wallet.mjs` | viem wallet client wrapped by [`@qedfy/guard`](https://github.com/qedfy/qedfy-guard): a USDC outflow is checked against `reserve − payout ≥ floor` before signing | 0.25 USDC per checked payout |
+| `src/plan.mjs` | the largest payout that keeps the floor, from the on-chain balance (two public RPCs must agree) | free |
+| `src/check.mjs` | one signed ALLOW/BLOCK for a payout, receipt verified offline | 0.25 USDC |
+| `src/swarm-budget.mjs` | budgets handed to sub-agents (treasury → orchestrator → agents): shape and loop check for free, `--check` for a signed `backing_roots` verdict | free / 0.25 USDC |
+| `src/receive-orders.mjs` | server that accepts a payout order only with a receipt covering that exact order, otherwise **HTTP 428** + `X-QEDFY-Challenge` ([`@qedfy/verify`](https://github.com/qedfy/qedfy-verify)) | free |
+| `AGENTS.md`, `CLAUDE.md`, `.cursorrules` | rules for coding agents working in this repo | — |
+
+## Start
+
+```bash
+git clone https://github.com/qedfy/safe-treasury-agent-starter && cd safe-treasury-agent-starter && npm install
+npm test                                                    # offline
+npm run plan -- 0xYourTreasury 20000 1500                   # free
+npm run swarm                                               # free shape + loop check
+QEDFY_FEE_PAYER_KEY_FILE=~/keys/fee-payer.txt npm run check -- 0xYourTreasury 20000 1500   # 0.25 USDC
+```
+
+```js
+import { guardedWalletClient } from "./src/guarded-wallet.mjs";
+const wallet = guardedWalletClient({ account, provider, feePayer, floorUsdcAtoms: 20_000_000_000n });
+await wallet.writeContract({ address: USDC, abi, functionName: "transfer", args: [to, amount] }); // throws QedfyBlockedError on BLOCK
+```
+
+- **Fee payer:** a separate small wallet with a little USDC (no ETH needed: the fee is a signed USDC authorization). Never the treasury.
+- **Budget:** `QEDFY_MAX_PAID_CALLS` (default 4 = at most 1 USDC per run).
+- **Limits:** up to 100 nodes and 9,900 edges in a backing structure; up to 32 scenarios of up to 100 steps.
+- **Not in this version:** Solana; simulation of arbitrary contract calls (blocked by default); on-chain enforcement (planned, requires audit). A client-side guard protects honest code from mistakes and prompt injection; code with direct key access can bypass it.
+- **Not yet live-tested in this starter:** the paid paths (`check`, `swarm --check`, the guarded wallet) — the same calls are live-tested in `qedfy-mcp`.
+
+A receipt is a signed result for the numbers supplied: not permission to execute, not proof of solvency, not proof the numbers are true. Service AS IS, no SLA. https://qedfy.com · Terms: https://qedfy.com/terms.html · MIT

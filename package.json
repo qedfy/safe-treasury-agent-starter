@@ -1,0 +1,21 @@
+{
+  "name": "safe-treasury-agent-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter for an AI treasury agent on Base: every USDC payout gets a signed QEDFY ALLOW before it is signed; incoming orders are accepted only with a receipt (HTTP 428); sub-agent budgets are checked against what actually backs them.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "plan": "node src/plan.mjs",
+    "check": "node src/check.mjs",
+    "swarm": "node src/swarm-budget.mjs",
+    "serve": "node src/receive-orders.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@qedfy/guard": "github:qedfy/qedfy-guard",
+    "@qedfy/verify": "github:qedfy/qedfy-verify",
+    "viem": "^2.21.0"
+  }
+}
