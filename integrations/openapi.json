@@ -1,0 +1,10 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "QEDFY node (public interface)", "version": "1.0", "description": "Public surface only (3 domains + external limits). REQUIRES VERIFICATION against the live node; internal algorithms are not exposed (§8.55)." },
+  "paths": {
+    "/v1/call": { "post": { "summary": "Paid check (x402). Body: { kind, graph, prev_receipt_sha256? }. 402 offer then signed M4CALL01.", "responses": { "200": { "description": "signed receipt" }, "402": { "description": "x402 payment terms" } } } },
+    "/v1/stats": { "get": { "summary": "Signed service status (open/halted, price, lease, paid).", "responses": { "200": { "description": "signed stats" } } } }
+  },
+  "x-domains": ["time_reserve_netting", "backing_roots", "ledger_conservation"],
+  "x-limits": { "V": 100, "E": 9900, "scenarios": 32, "path": 100, "ops": 512 }
+}
