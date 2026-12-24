@@ -10,3 +10,11 @@ This project moves real money (USDC on Base). Follow these rules when you write 
 6. **Incoming orders** are accepted only with a valid receipt that covers that exact order (`src/receive-orders.mjs`, HTTP 428 otherwise). Do not weaken `expectedRequest`.
 7. **Amounts** are integer USDC atoms (1 USDC = 1,000,000) with unit `USDC_micro`. No floats.
 8. **What a receipt means:** a receipt is a signed result for the numbers supplied. It is not permission to execute, not proof of solvency, and not proof that the numbers are true. Your own policy still decides.
+
+## QEDFY install (one-liners)
+- MCP (agents): `claude mcp add qedfy -- uvx qedfy-mcp`
+- Python verify: `pip install qedfy-verify`
+- JS verify (JSR): `npx jsr add @qedfy/verify` · guard: `npx jsr add @qedfy/guard`
+- Framework adapters: `qedfyGuardAgentKitAction` (Coinbase AgentKit), `qedfyElizaAction` / `qedfyLangGraphTool` (ElizaOS / LangGraph)
+- Receiving-side input lock: `expressRequireQedfyReceipt` (JS) / `verify_qedfy_header` (Py)
+Non-custodial: 0.25 USDC per check via the K8-r2 enclave, straight to the Treasury Safe. No custody, no hidden steps.
