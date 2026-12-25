@@ -16,8 +16,8 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@qedfy/guard": "git+https://github.com/qedfy/qedfy-guard.git",
-    "@qedfy/verify": "git+https://github.com/qedfy/qedfy-verify.git",
+    "@qedfy/guard": "https://codeload.github.com/qedfy/qedfy-guard/tar.gz/0803a4eb3aeb32b8d163a3654aafeb509386922d",
+    "@qedfy/verify": "https://codeload.github.com/qedfy/qedfy-verify/tar.gz/c127732bdac2ea7dae4be8c178c6fc67cc63a46a",
     "viem": "^2.21.0"
   }
 }
