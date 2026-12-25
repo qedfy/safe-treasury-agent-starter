@@ -1,14 +1,31 @@
 {
   "name": "qedfy",
   "display_name": "QEDFY pre-execution verification",
-  "description": "Non-custodial pre-execution solvency checks for agent payouts. 0.25 USDC via x402 to the K8-r2 enclave; offline-verifiable M4CALL01 receipts.",
-  "note": "REQUIRES VERIFICATION against the live node before auto-import into Composio/LangChain/n8n.",
-  "auth": { "type": "none" },
+  "description": "Non-custodial pre-execution solvency checks for agent payouts. 0.25 USDC via x402 to the K8-r3 enclave; offline-verifiable M4CALL01 receipts.",
+  "auth": {
+    "type": "none"
+  },
   "actions": [
-    { "name": "qedfy_check_safe_usdc", "description": "Paid: one pre-payout solvency check (reserve/floor/payout). Returns ALLOW/BLOCK + receipt." },
-    { "name": "qedfy_validate", "description": "Free, offline: validate a graph against the node's public input rules." },
-    { "name": "qedfy_verify_receipt", "description": "Free, offline: verify an M4CALL01 receipt against the pinned node key." },
-    { "name": "qedfy_growth_advisor", "description": "Free: signed /v1/stats + Safe balance → conversion analysis and action plan." }
+    {
+      "name": "qedfy_check_safe_usdc",
+      "description": "Paid: one pre-payout solvency check (reserve/floor/payout). Returns ALLOW/BLOCK + receipt."
+    },
+    {
+      "name": "qedfy_validate",
+      "description": "Free, offline: validate a graph against the node's public input rules."
+    },
+    {
+      "name": "qedfy_verify_receipt",
+      "description": "Free, offline: verify an M4CALL01 receipt against the pinned node key."
+    },
+    {
+      "name": "qedfy_growth_advisor",
+      "description": "Free: signed /v1/stats + Safe balance \u2192 conversion analysis and action plan."
+    }
   ],
-  "install": { "mcp": "uvx qedfy-mcp", "pip": "pip install qedfy-verify", "jsr": "npx jsr add @qedfy/verify" }
+  "install": {
+    "mcp": "uvx qedfy-mcp",
+    "pip": "pip install qedfy-verify",
+    "jsr": "npx jsr add @qedfy/verify"
+  }
 }
