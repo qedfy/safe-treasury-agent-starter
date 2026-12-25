@@ -34,3 +34,8 @@ await wallet.writeContract({ address: USDC, abi, functionName: "transfer", args:
 - **Not yet live-tested in this starter:** the paid paths (`check`, `swarm --check`, the guarded wallet) — the same calls are live-tested in `qedfy-mcp`.
 
 A receipt is a signed result for the numbers supplied: not permission to execute, not proof of solvency, not proof the numbers are true. Service AS IS, no SLA. https://qedfy.com · Terms: https://qedfy.com/terms.html · MIT
+
+## Canonical Discovery & Provenance
+- Gateway: `https://api.qedfy.com/v1/call` (307 -> Intel TDX enclave; use `curl -L`)
+- Manifests: `https://qedfy.com/.well-known/mcp.json` · `https://qedfy.com/.well-known/trust-proofs.json`
+- JSR: `@qedfy/verify@0.1.3` (18/18, Sigstore Rekor) · `@qedfy/guard@0.1.3` (18/18, Sigstore Rekor)

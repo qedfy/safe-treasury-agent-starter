@@ -10,3 +10,5 @@ This project moves real money (USDC on Base). Follow these rules when you write 
 6. **Incoming orders** are accepted only with a valid receipt that covers that exact order (`src/receive-orders.mjs`, HTTP 428 otherwise). Do not weaken `expectedRequest`.
 7. **Amounts** are integer USDC atoms (1 USDC = 1,000,000) with unit `USDC_micro`. No floats.
 8. **What a receipt means:** a receipt is a signed result for the numbers supplied. It is not permission to execute, not proof of solvency, and not proof that the numbers are true. Your own policy still decides.
+
+- Pinned JSR releases: `@qedfy/verify@0.1.3`, `@qedfy/guard@0.1.3` (18/18, Sigstore Rekor). PyPI: `qedfy-agentkit@0.1.1`.
