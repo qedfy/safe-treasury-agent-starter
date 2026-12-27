@@ -1,5 +1,7 @@
 # safe-treasury-agent-starter
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/qedfy/safe-treasury-agent-starter)
+
 A starter for an AI agent that pays out USDC on Base. Every payout gets a signed **ALLOW** before it is signed; on **BLOCK** it never reaches the signer.
 
 | File | What it does | Cost |
