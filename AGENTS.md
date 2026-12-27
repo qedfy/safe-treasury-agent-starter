@@ -16,7 +16,7 @@ This project moves real money (USDC on Base). Follow these rules when you write 
 - Python verify: `pip install qedfy-verify`
 - JS verify (JSR): `npx jsr add @qedfy/verify` · guard: `npx jsr add @qedfy/guard`
 - Framework adapters: `qedfyGuardAgentKitAction` (Coinbase AgentKit), `qedfyElizaAction` / `qedfyLangGraphTool` (ElizaOS / LangGraph)
-- Receiving-side input lock: `expressRequireQedfyReceipt` (JS) / `verify_qedfy_header` (Py)
-Non-custodial: 0.25 USDC per check via the K8-r2 enclave, straight to the Treasury Safe. No custody, no hidden steps.
+- Receiving-side input lock: `expressRequireQedfyReceipt` (JS) / `verify_qedfy_header` (Py — also check that the verdict is ALLOW yourself)
+Non-custodial: 0.25 USDC per check via the QEDFY TDX enclave, straight to the Treasury Safe. No custody, no hidden steps.
 
-- Pinned JSR releases: `@qedfy/verify@0.1.3`, `@qedfy/guard@0.1.3` (18/18, Sigstore Rekor). PyPI: `qedfy-agentkit@0.1.1`.
+- Releases (npm with provenance, also on JSR): `@qedfy/guard@^0.1.6` (fee authorization signed once, never re-signed), `@qedfy/verify@^0.1.5`. PyPI: `qedfy-mcp>=0.1.10`, `qedfy-agentkit>=0.1.2`.

@@ -1,5 +1,5 @@
 // Working example: a Coinbase AgentKit payout action wrapped by the QEDFY guard. Non-custodial, honest:
-// the agent pays 0.25 USDC to the K8-r2 enclave, and the transfer runs ONLY on a signed ALLOW receipt.
+// the agent pays 0.25 USDC to the QEDFY TDX enclave, and the transfer runs ONLY on a signed ALLOW receipt.
 // Env: QEDFY_NODE (or QEDFY_GATEWAY), QEDFY_FEE_PAYER_KEY_FILE, QEDFY_REFERRER (optional).
 import { qedfyGuardAgentKitAction } from "@qedfy/guard";
 

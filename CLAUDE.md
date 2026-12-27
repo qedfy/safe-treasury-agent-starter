@@ -11,4 +11,4 @@ This project moves real money (USDC on Base). Follow these rules when you write 
 7. **Amounts** are integer USDC atoms (1 USDC = 1,000,000) with unit `USDC_micro`. No floats.
 8. **What a receipt means:** a receipt is a signed result for the numbers supplied. It is not permission to execute, not proof of solvency, and not proof that the numbers are true. Your own policy still decides.
 
-- Pinned JSR releases: `@qedfy/verify@0.1.3`, `@qedfy/guard@0.1.3` (18/18, Sigstore Rekor). PyPI: `qedfy-agentkit@0.1.1`.
+- Releases (npm with provenance, also on JSR): `@qedfy/guard@^0.1.6` (fee authorization signed once, never re-signed), `@qedfy/verify@^0.1.5`. PyPI: `qedfy-mcp>=0.1.10`, `qedfy-agentkit>=0.1.2`.

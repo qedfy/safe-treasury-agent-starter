@@ -36,6 +36,6 @@ await wallet.writeContract({ address: USDC, abi, functionName: "transfer", args:
 A receipt is a signed result for the numbers supplied: not permission to execute, not proof of solvency, not proof the numbers are true. Service AS IS, no SLA. https://qedfy.com · Terms: https://qedfy.com/terms.html · MIT
 
 ## Canonical Discovery & Provenance
-- Gateway: `https://api.qedfy.com/v1/call` (307 -> Intel TDX enclave; use `curl -L`)
+- Paid calls: the enclave `https://p8090.m357.opf-mainnet-rofl-35.rofl.app/v1/call` (default in `@qedfy/guard`); gateway `https://api.qedfy.com/v1/call` for standard x402 clients. After you sent a `PAYMENT-SIGNATURE`, a 503 or a dropped connection means: re-send the same header, never sign a new payment.
 - Manifests: `https://qedfy.com/.well-known/mcp.json` · `https://qedfy.com/.well-known/trust-proofs.json`
-- JSR: `@qedfy/verify@0.1.3` (18/18, Sigstore Rekor) · `@qedfy/guard@0.1.3` (18/18, Sigstore Rekor)
+- npm (provenance) and JSR: `@qedfy/guard@^0.1.6` · `@qedfy/verify@^0.1.5`
