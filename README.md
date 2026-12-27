@@ -2,6 +2,8 @@
 
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/qedfy/safe-treasury-agent-starter)
 
+⭐ **If QEDFY is useful to you, please star this repository** — it helps other agent builders find it. Try a receipt check in your browser: https://qedfy.com/verify.html
+
 A starter for an AI agent that pays out USDC on Base. Every payout gets a signed **ALLOW** before it is signed; on **BLOCK** it never reaches the signer.
 
 | File | What it does | Cost |
@@ -41,3 +43,10 @@ A receipt is a signed result for the numbers supplied: not permission to execute
 - Paid calls: the enclave `https://p8090.m357.opf-mainnet-rofl-35.rofl.app/v1/call` (default in `@qedfy/guard`); gateway `https://api.qedfy.com/v1/call` for standard x402 clients. After you sent a `PAYMENT-SIGNATURE`, a 503 or a dropped connection means: re-send the same header, never sign a new payment.
 - Manifests: `https://qedfy.com/.well-known/mcp.json` · `https://qedfy.com/.well-known/trust-proofs.json`
 - npm (provenance) and JSR: `@qedfy/guard@^0.1.6` · `@qedfy/verify@^0.1.5`
+
+## Documentation
+
+- [FAQ](docs/FAQ.md) — what QEDFY checks, price, verdicts, receipts, “signed once, never twice”
+- [API reference](docs/API.md) — every exported function, type and option
+- [Troubleshooting](docs/TROUBLESHOOTING.md) — every error message and what to do
+- Spec for agents: https://qedfy.com/llms-full.txt · OpenAPI: https://qedfy.com/openapi.json
