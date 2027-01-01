@@ -1,0 +1,11 @@
+{
+  "name": "qedfy-agent-sandbox",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "containerEnv": {
+    "QEDFY_CALL_URL": "https://api.qedfy.com/v1/call",
+    "QEDFY_PRICE_ATOMS": "250000",
+    "QEDFY_CHAIN_ID": "8453"
+  },
+  "remoteUser": "node",
+  "postCreateCommand": "node --version"
+}

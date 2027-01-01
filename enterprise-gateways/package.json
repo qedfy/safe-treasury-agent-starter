@@ -1,0 +1,11 @@
+{
+  "name": "@qedfy/policy-migrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline converter of declarative spend policies into integer graphs for https://api.qedfy.com/v1/call",
+  "bin": { "qedfy-policy-migrator": "policy_migrator_m6.mjs" },
+  "exports": { ".": "./policy_migrator_m6.mjs" },
+  "files": ["policy_migrator_m6.mjs", "graph_schema.mjs", "integer_json.mjs"],
+  "engines": { "node": ">=22" }
+}

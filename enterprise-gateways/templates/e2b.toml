@@ -1,0 +1,5 @@
+# template_id is written here by "e2b template build".
+dockerfile = "e2b.Dockerfile"
+template_name = "qedfy-agent-sandbox"
+cpu_count = 2
+memory_mb = 1024

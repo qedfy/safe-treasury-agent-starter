@@ -50,3 +50,7 @@ A receipt is a signed result for the numbers supplied: not permission to execute
 - [API reference](docs/API.md) — every exported function, type and option
 - [Troubleshooting](docs/TROUBLESHOOTING.md) — every error message and what to do
 - Spec for agents: https://qedfy.com/llms-full.txt · OpenAPI: https://qedfy.com/openapi.json
+
+## Enterprise Fleet Interceptors (enterprise-gateways/)
+
+Running a multi-agent cluster or managed wallet pipeline? See [enterprise-gateways/](./enterprise-gateways/README.md) for zero-custody Envoy ext_authz, Nginx auth_request, LiteLLM Python budget callbacks, n8n treasury gates, and @qedfy/guard 0.1.9 (qedfy-ows-policy, qedfy-rpc-shield, Chameleon Mode 1 and Solana Memo).

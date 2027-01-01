@@ -1,0 +1,16 @@
+# http_filters entry; put it before envoy.filters.http.router
+- name: envoy.filters.http.ext_authz
+  typed_config:
+    "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+    transport_api_version: V3
+    failure_mode_allow: false
+    http_service:
+      server_uri: { uri: "http://127.0.0.1:18091", cluster: qedfy_ext_authz, timeout: 0.25s }
+      authorization_request:
+        allowed_headers:
+          patterns: [{ prefix: x-qedfy-, ignore_case: true }]
+      authorization_response:
+        allowed_upstream_headers:
+          patterns: [{ prefix: x-qedfy-, ignore_case: true }]
+        allowed_client_headers:
+          patterns: [{ prefix: x-qedfy-, ignore_case: true }]

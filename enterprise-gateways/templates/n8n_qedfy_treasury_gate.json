@@ -1,0 +1,63 @@
+{
+  "name": "QEDFY treasury gate",
+  "nodes": [
+    {
+      "id": "qedfy-call",
+      "name": "QEDFY call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.qedfy.com/v1/call",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.graph_body }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "qedfy-verdict",
+      "name": "Pass only ALLOW",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const ISSUER = 'ad284d1b606fcef165989ade94f4ad4c62bcb0f303b9d1dec7b42fe2ec10a660';\nconst { statusCode, body } = $input.first().json;\nif (statusCode === 402) throw new Error('QEDFY_PAYMENT_REQUIRED');\nif (statusCode !== 200) throw new Error('QEDFY_HTTP_' + statusCode);\nconst hex = String((body || {}).receipt_hex || '').toLowerCase();\nif (!/^[0-9a-f]{664}$/.test(hex)) throw new Error('QEDFY_RECEIPT_MISSING');\nconst at = (offset, length) => hex.slice(offset * 2, (offset + length) * 2);\nif (at(0, 16) !== '4d342d43414c4c2d7631000000000000') throw new Error('QEDFY_RECEIPT_MAGIC');\nif (at(88, 32) !== ISSUER) throw new Error('QEDFY_RECEIPT_ISSUER');\nif (at(229, 1) !== '01') throw new Error('QEDFY_VERDICT_NOT_ALLOW');\nreturn [{ json: { verdict: 'ALLOW', receipt_hex: hex } }];"
+      },
+      "notes": "Checks structure, issuer and verdict and stops the flow on anything else. The Ed25519 signature is verified by the gateway filter."
+    }
+  ],
+  "connections": {
+    "QEDFY call": {
+      "main": [
+        [
+          {
+            "node": "Pass only ALLOW",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
